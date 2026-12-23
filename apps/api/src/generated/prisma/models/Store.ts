@@ -184,6 +184,7 @@ export type StoreWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Store"> | Date | string
   orders?: Prisma.OrderListRelationFilter
   events?: Prisma.CommerceEventListRelationFilter
+  incidents?: Prisma.IncidentListRelationFilter
 }
 
 export type StoreOrderByWithRelationInput = {
@@ -194,6 +195,7 @@ export type StoreOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   orders?: Prisma.OrderOrderByRelationAggregateInput
   events?: Prisma.CommerceEventOrderByRelationAggregateInput
+  incidents?: Prisma.IncidentOrderByRelationAggregateInput
 }
 
 export type StoreWhereUniqueInput = Prisma.AtLeast<{
@@ -207,6 +209,7 @@ export type StoreWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Store"> | Date | string
   orders?: Prisma.OrderListRelationFilter
   events?: Prisma.CommerceEventListRelationFilter
+  incidents?: Prisma.IncidentListRelationFilter
 }, "id">
 
 export type StoreOrderByWithAggregationInput = {
@@ -239,6 +242,7 @@ export type StoreCreateInput = {
   updatedAt?: Date | string
   orders?: Prisma.OrderCreateNestedManyWithoutStoreInput
   events?: Prisma.CommerceEventCreateNestedManyWithoutStoreInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutStoreInput
 }
 
 export type StoreUncheckedCreateInput = {
@@ -249,6 +253,7 @@ export type StoreUncheckedCreateInput = {
   updatedAt?: Date | string
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutStoreInput
   events?: Prisma.CommerceEventUncheckedCreateNestedManyWithoutStoreInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutStoreInput
 }
 
 export type StoreUpdateInput = {
@@ -259,6 +264,7 @@ export type StoreUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orders?: Prisma.OrderUpdateManyWithoutStoreNestedInput
   events?: Prisma.CommerceEventUpdateManyWithoutStoreNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutStoreNestedInput
 }
 
 export type StoreUncheckedUpdateInput = {
@@ -269,6 +275,7 @@ export type StoreUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orders?: Prisma.OrderUncheckedUpdateManyWithoutStoreNestedInput
   events?: Prisma.CommerceEventUncheckedUpdateManyWithoutStoreNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutStoreNestedInput
 }
 
 export type StoreCreateManyInput = {
@@ -364,6 +371,20 @@ export type StoreUpdateOneRequiredWithoutEventsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.StoreUpdateToOneWithWhereWithoutEventsInput, Prisma.StoreUpdateWithoutEventsInput>, Prisma.StoreUncheckedUpdateWithoutEventsInput>
 }
 
+export type StoreCreateNestedOneWithoutIncidentsInput = {
+  create?: Prisma.XOR<Prisma.StoreCreateWithoutIncidentsInput, Prisma.StoreUncheckedCreateWithoutIncidentsInput>
+  connectOrCreate?: Prisma.StoreCreateOrConnectWithoutIncidentsInput
+  connect?: Prisma.StoreWhereUniqueInput
+}
+
+export type StoreUpdateOneRequiredWithoutIncidentsNestedInput = {
+  create?: Prisma.XOR<Prisma.StoreCreateWithoutIncidentsInput, Prisma.StoreUncheckedCreateWithoutIncidentsInput>
+  connectOrCreate?: Prisma.StoreCreateOrConnectWithoutIncidentsInput
+  upsert?: Prisma.StoreUpsertWithoutIncidentsInput
+  connect?: Prisma.StoreWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StoreUpdateToOneWithWhereWithoutIncidentsInput, Prisma.StoreUpdateWithoutIncidentsInput>, Prisma.StoreUncheckedUpdateWithoutIncidentsInput>
+}
+
 export type StoreCreateWithoutOrdersInput = {
   id?: string
   name: string
@@ -371,6 +392,7 @@ export type StoreCreateWithoutOrdersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   events?: Prisma.CommerceEventCreateNestedManyWithoutStoreInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutStoreInput
 }
 
 export type StoreUncheckedCreateWithoutOrdersInput = {
@@ -380,6 +402,7 @@ export type StoreUncheckedCreateWithoutOrdersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   events?: Prisma.CommerceEventUncheckedCreateNestedManyWithoutStoreInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutStoreInput
 }
 
 export type StoreCreateOrConnectWithoutOrdersInput = {
@@ -405,6 +428,7 @@ export type StoreUpdateWithoutOrdersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   events?: Prisma.CommerceEventUpdateManyWithoutStoreNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutStoreNestedInput
 }
 
 export type StoreUncheckedUpdateWithoutOrdersInput = {
@@ -414,6 +438,7 @@ export type StoreUncheckedUpdateWithoutOrdersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   events?: Prisma.CommerceEventUncheckedUpdateManyWithoutStoreNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutStoreNestedInput
 }
 
 export type StoreCreateWithoutEventsInput = {
@@ -423,6 +448,7 @@ export type StoreCreateWithoutEventsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   orders?: Prisma.OrderCreateNestedManyWithoutStoreInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutStoreInput
 }
 
 export type StoreUncheckedCreateWithoutEventsInput = {
@@ -432,6 +458,7 @@ export type StoreUncheckedCreateWithoutEventsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutStoreInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutStoreInput
 }
 
 export type StoreCreateOrConnectWithoutEventsInput = {
@@ -457,6 +484,7 @@ export type StoreUpdateWithoutEventsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orders?: Prisma.OrderUpdateManyWithoutStoreNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutStoreNestedInput
 }
 
 export type StoreUncheckedUpdateWithoutEventsInput = {
@@ -466,6 +494,63 @@ export type StoreUncheckedUpdateWithoutEventsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orders?: Prisma.OrderUncheckedUpdateManyWithoutStoreNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutStoreNestedInput
+}
+
+export type StoreCreateWithoutIncidentsInput = {
+  id?: string
+  name: string
+  platform?: $Enums.StorePlatform
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  orders?: Prisma.OrderCreateNestedManyWithoutStoreInput
+  events?: Prisma.CommerceEventCreateNestedManyWithoutStoreInput
+}
+
+export type StoreUncheckedCreateWithoutIncidentsInput = {
+  id?: string
+  name: string
+  platform?: $Enums.StorePlatform
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutStoreInput
+  events?: Prisma.CommerceEventUncheckedCreateNestedManyWithoutStoreInput
+}
+
+export type StoreCreateOrConnectWithoutIncidentsInput = {
+  where: Prisma.StoreWhereUniqueInput
+  create: Prisma.XOR<Prisma.StoreCreateWithoutIncidentsInput, Prisma.StoreUncheckedCreateWithoutIncidentsInput>
+}
+
+export type StoreUpsertWithoutIncidentsInput = {
+  update: Prisma.XOR<Prisma.StoreUpdateWithoutIncidentsInput, Prisma.StoreUncheckedUpdateWithoutIncidentsInput>
+  create: Prisma.XOR<Prisma.StoreCreateWithoutIncidentsInput, Prisma.StoreUncheckedCreateWithoutIncidentsInput>
+  where?: Prisma.StoreWhereInput
+}
+
+export type StoreUpdateToOneWithWhereWithoutIncidentsInput = {
+  where?: Prisma.StoreWhereInput
+  data: Prisma.XOR<Prisma.StoreUpdateWithoutIncidentsInput, Prisma.StoreUncheckedUpdateWithoutIncidentsInput>
+}
+
+export type StoreUpdateWithoutIncidentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumStorePlatformFieldUpdateOperationsInput | $Enums.StorePlatform
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orders?: Prisma.OrderUpdateManyWithoutStoreNestedInput
+  events?: Prisma.CommerceEventUpdateManyWithoutStoreNestedInput
+}
+
+export type StoreUncheckedUpdateWithoutIncidentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumStorePlatformFieldUpdateOperationsInput | $Enums.StorePlatform
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutStoreNestedInput
+  events?: Prisma.CommerceEventUncheckedUpdateManyWithoutStoreNestedInput
 }
 
 
@@ -476,11 +561,13 @@ export type StoreUncheckedUpdateWithoutEventsInput = {
 export type StoreCountOutputType = {
   orders: number
   events: number
+  incidents: number
 }
 
 export type StoreCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   orders?: boolean | StoreCountOutputTypeCountOrdersArgs
   events?: boolean | StoreCountOutputTypeCountEventsArgs
+  incidents?: boolean | StoreCountOutputTypeCountIncidentsArgs
 }
 
 /**
@@ -507,6 +594,13 @@ export type StoreCountOutputTypeCountEventsArgs<ExtArgs extends runtime.Types.Ex
   where?: Prisma.CommerceEventWhereInput
 }
 
+/**
+ * StoreCountOutputType without action
+ */
+export type StoreCountOutputTypeCountIncidentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.IncidentWhereInput
+}
+
 
 export type StoreSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -516,6 +610,7 @@ export type StoreSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   updatedAt?: boolean
   orders?: boolean | Prisma.Store$ordersArgs<ExtArgs>
   events?: boolean | Prisma.Store$eventsArgs<ExtArgs>
+  incidents?: boolean | Prisma.Store$incidentsArgs<ExtArgs>
   _count?: boolean | Prisma.StoreCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["store"]>
 
@@ -547,6 +642,7 @@ export type StoreOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
 export type StoreInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   orders?: boolean | Prisma.Store$ordersArgs<ExtArgs>
   events?: boolean | Prisma.Store$eventsArgs<ExtArgs>
+  incidents?: boolean | Prisma.Store$incidentsArgs<ExtArgs>
   _count?: boolean | Prisma.StoreCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type StoreIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -557,6 +653,7 @@ export type $StorePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   objects: {
     orders: Prisma.$OrderPayload<ExtArgs>[]
     events: Prisma.$CommerceEventPayload<ExtArgs>[]
+    incidents: Prisma.$IncidentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -960,6 +1057,7 @@ export interface Prisma__StoreClient<T, Null = never, ExtArgs extends runtime.Ty
   readonly [Symbol.toStringTag]: "PrismaPromise"
   orders<T extends Prisma.Store$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Store$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   events<T extends Prisma.Store$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Store$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommerceEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  incidents<T extends Prisma.Store$incidentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Store$incidentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IncidentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1432,6 +1530,30 @@ export type Store$eventsArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.CommerceEventScalarFieldEnum | Prisma.CommerceEventScalarFieldEnum[]
+}
+
+/**
+ * Store.incidents
+ */
+export type Store$incidentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Incident
+   */
+  select?: Prisma.IncidentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Incident
+   */
+  omit?: Prisma.IncidentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.IncidentInclude<ExtArgs> | null
+  where?: Prisma.IncidentWhereInput
+  orderBy?: Prisma.IncidentOrderByWithRelationInput | Prisma.IncidentOrderByWithRelationInput[]
+  cursor?: Prisma.IncidentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.IncidentScalarFieldEnum | Prisma.IncidentScalarFieldEnum[]
 }
 
 /**

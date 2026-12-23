@@ -32,3 +32,13 @@ export type Order = Prisma.OrderModel
  * 
  */
 export type CommerceEvent = Prisma.CommerceEventModel
+/**
+ * Model OutboxMessage
+ * 
+ */
+export type OutboxMessage = Prisma.OutboxMessageModel
+/**
+ * Model Incident
+ * 
+ */
+export type Incident = Prisma.IncidentModel

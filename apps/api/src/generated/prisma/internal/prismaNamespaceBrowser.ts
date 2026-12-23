@@ -53,7 +53,9 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Store: 'Store',
   Order: 'Order',
-  CommerceEvent: 'CommerceEvent'
+  CommerceEvent: 'CommerceEvent',
+  OutboxMessage: 'OutboxMessage',
+  Incident: 'Incident'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -90,6 +92,9 @@ export const OrderScalarFieldEnum = {
   amount: 'amount',
   currency: 'currency',
   status: 'status',
+  paymentStatus: 'paymentStatus',
+  statusUpdatedAt: 'statusUpdatedAt',
+  paymentStatusUpdatedAt: 'paymentStatusUpdatedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -110,6 +115,33 @@ export const CommerceEventScalarFieldEnum = {
 } as const
 
 export type CommerceEventScalarFieldEnum = (typeof CommerceEventScalarFieldEnum)[keyof typeof CommerceEventScalarFieldEnum]
+
+
+export const OutboxMessageScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  status: 'status',
+  createdAt: 'createdAt',
+  publishedAt: 'publishedAt'
+} as const
+
+export type OutboxMessageScalarFieldEnum = (typeof OutboxMessageScalarFieldEnum)[keyof typeof OutboxMessageScalarFieldEnum]
+
+
+export const IncidentScalarFieldEnum = {
+  id: 'id',
+  storeId: 'storeId',
+  orderId: 'orderId',
+  type: 'type',
+  status: 'status',
+  severity: 'severity',
+  title: 'title',
+  description: 'description',
+  createdAt: 'createdAt',
+  resolvedAt: 'resolvedAt'
+} as const
+
+export type IncidentScalarFieldEnum = (typeof IncidentScalarFieldEnum)[keyof typeof IncidentScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -28,6 +28,16 @@ enum OrderStatus {
   CANCELLED
 }
 
+enum OutboxStatus {
+  PENDING
+  PUBLISHED
+}
+
+enum IncidentStatus {
+  OPEN
+  RESOLVED
+}
+
 model Store {
   id        String        @id @default(uuid())
   name      String
@@ -35,26 +45,32 @@ model Store {
   createdAt DateTime      @default(now())
   updatedAt DateTime      @updatedAt
 
-  orders Order[]
-  events CommerceEvent[]
+  orders    Order[]
+  events    CommerceEvent[]
+  incidents Incident[]
 }
 
 model Order {
-  id              String      @id @default(uuid())
-  storeId         String
-  externalOrderId String
-  amount          Decimal     @db.Decimal(12, 2)
-  currency        String
-  status          OrderStatus @default(PENDING)
-  createdAt       DateTime    @default(now())
-  updatedAt       DateTime    @updatedAt
+  id                     String        @id @default(uuid())
+  storeId                String
+  externalOrderId        String
+  amount                 Decimal       @db.Decimal(12, 2)
+  currency               String
+  status                 OrderStatus   @default(PENDING)
+  paymentStatus          PaymentStatus @default(PENDING)
+  statusUpdatedAt        DateTime      @default(now())
+  paymentStatusUpdatedAt DateTime      @default(now())
+  createdAt              DateTime      @default(now())
+  updatedAt              DateTime      @updatedAt
 
-  store  Store           @relation(fields: [storeId], references: [id], onDelete: Cascade)
-  events CommerceEvent[]
+  store     Store           @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  events    CommerceEvent[]
+  incidents Incident[]
 
   @@unique([storeId, externalOrderId])
   @@index([storeId, createdAt])
-  @@index([status])
+  @@index([status, statusUpdatedAt])
+  @@index([paymentStatus, paymentStatusUpdatedAt])
 }
 
 model CommerceEvent {
@@ -68,20 +84,14 @@ model CommerceEvent {
   receivedAt      DateTime    @default(now())
   processedAt     DateTime?
 
-  store           Store       @relation(fields: [storeId], references: [id], onDelete: Cascade)
-  order           Order?      @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  store Store  @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  order Order? @relation(fields: [orderId], references: [id], onDelete: SetNull)
 
   @@unique([storeId, externalEventId])
   @@index([storeId, receivedAt])
   @@index([status])
   @@index([eventType])
   @@index([orderId, receivedAt])
-}
-
-enum OutboxStatus {
-  PENDING
-  PROCESSING
-  PUBLISHED
 }
 
 model OutboxMessage {
@@ -92,4 +102,30 @@ model OutboxMessage {
   publishedAt DateTime?
 
   @@index([status, createdAt])
+}
+
+model Incident {
+  id          String         @id @default(uuid())
+  storeId     String
+  orderId     String?
+  type        String
+  status      IncidentStatus @default(OPEN)
+  severity    String
+  title       String
+  description String
+  createdAt   DateTime       @default(now())
+  resolvedAt  DateTime?
+
+  store Store  @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  order Order? @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@index([storeId, status])
+  @@index([orderId])
+  @@index([createdAt])
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
 }

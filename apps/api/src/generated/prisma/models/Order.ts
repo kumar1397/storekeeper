@@ -41,6 +41,9 @@ export type OrderMinAggregateOutputType = {
   amount: runtime.Decimal | null
   currency: string | null
   status: $Enums.OrderStatus | null
+  paymentStatus: $Enums.PaymentStatus | null
+  statusUpdatedAt: Date | null
+  paymentStatusUpdatedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -52,6 +55,9 @@ export type OrderMaxAggregateOutputType = {
   amount: runtime.Decimal | null
   currency: string | null
   status: $Enums.OrderStatus | null
+  paymentStatus: $Enums.PaymentStatus | null
+  statusUpdatedAt: Date | null
+  paymentStatusUpdatedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -63,6 +69,9 @@ export type OrderCountAggregateOutputType = {
   amount: number
   currency: number
   status: number
+  paymentStatus: number
+  statusUpdatedAt: number
+  paymentStatusUpdatedAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -84,6 +93,9 @@ export type OrderMinAggregateInputType = {
   amount?: true
   currency?: true
   status?: true
+  paymentStatus?: true
+  statusUpdatedAt?: true
+  paymentStatusUpdatedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -95,6 +107,9 @@ export type OrderMaxAggregateInputType = {
   amount?: true
   currency?: true
   status?: true
+  paymentStatus?: true
+  statusUpdatedAt?: true
+  paymentStatusUpdatedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -106,6 +121,9 @@ export type OrderCountAggregateInputType = {
   amount?: true
   currency?: true
   status?: true
+  paymentStatus?: true
+  statusUpdatedAt?: true
+  paymentStatusUpdatedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -204,6 +222,9 @@ export type OrderGroupByOutputType = {
   amount: runtime.Decimal
   currency: string
   status: $Enums.OrderStatus
+  paymentStatus: $Enums.PaymentStatus
+  statusUpdatedAt: Date
+  paymentStatusUpdatedAt: Date
   createdAt: Date
   updatedAt: Date
   _count: OrderCountAggregateOutputType | null
@@ -238,10 +259,14 @@ export type OrderWhereInput = {
   amount?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFilter<"Order"> | string
   status?: Prisma.EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFilter<"Order"> | $Enums.PaymentStatus
+  statusUpdatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
+  paymentStatusUpdatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   store?: Prisma.XOR<Prisma.StoreScalarRelationFilter, Prisma.StoreWhereInput>
   events?: Prisma.CommerceEventListRelationFilter
+  incidents?: Prisma.IncidentListRelationFilter
 }
 
 export type OrderOrderByWithRelationInput = {
@@ -251,10 +276,14 @@ export type OrderOrderByWithRelationInput = {
   amount?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
+  statusUpdatedAt?: Prisma.SortOrder
+  paymentStatusUpdatedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   store?: Prisma.StoreOrderByWithRelationInput
   events?: Prisma.CommerceEventOrderByRelationAggregateInput
+  incidents?: Prisma.IncidentOrderByRelationAggregateInput
 }
 
 export type OrderWhereUniqueInput = Prisma.AtLeast<{
@@ -268,10 +297,14 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   amount?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFilter<"Order"> | string
   status?: Prisma.EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFilter<"Order"> | $Enums.PaymentStatus
+  statusUpdatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
+  paymentStatusUpdatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   store?: Prisma.XOR<Prisma.StoreScalarRelationFilter, Prisma.StoreWhereInput>
   events?: Prisma.CommerceEventListRelationFilter
+  incidents?: Prisma.IncidentListRelationFilter
 }, "id" | "storeId_externalOrderId">
 
 export type OrderOrderByWithAggregationInput = {
@@ -281,6 +314,9 @@ export type OrderOrderByWithAggregationInput = {
   amount?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
+  statusUpdatedAt?: Prisma.SortOrder
+  paymentStatusUpdatedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.OrderCountOrderByAggregateInput
@@ -300,6 +336,9 @@ export type OrderScalarWhereWithAggregatesInput = {
   amount?: Prisma.DecimalWithAggregatesFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringWithAggregatesFilter<"Order"> | string
   status?: Prisma.EnumOrderStatusWithAggregatesFilter<"Order"> | $Enums.OrderStatus
+  paymentStatus?: Prisma.EnumPaymentStatusWithAggregatesFilter<"Order"> | $Enums.PaymentStatus
+  statusUpdatedAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
+  paymentStatusUpdatedAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
 }
@@ -310,10 +349,14 @@ export type OrderCreateInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
   status?: $Enums.OrderStatus
+  paymentStatus?: $Enums.PaymentStatus
+  statusUpdatedAt?: Date | string
+  paymentStatusUpdatedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
   store: Prisma.StoreCreateNestedOneWithoutOrdersInput
   events?: Prisma.CommerceEventCreateNestedManyWithoutOrderInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateInput = {
@@ -323,9 +366,13 @@ export type OrderUncheckedCreateInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
   status?: $Enums.OrderStatus
+  paymentStatus?: $Enums.PaymentStatus
+  statusUpdatedAt?: Date | string
+  paymentStatusUpdatedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
   events?: Prisma.CommerceEventUncheckedCreateNestedManyWithoutOrderInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUpdateInput = {
@@ -334,10 +381,14 @@ export type OrderUpdateInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  statusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   store?: Prisma.StoreUpdateOneRequiredWithoutOrdersNestedInput
   events?: Prisma.CommerceEventUpdateManyWithoutOrderNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateInput = {
@@ -347,9 +398,13 @@ export type OrderUncheckedUpdateInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  statusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   events?: Prisma.CommerceEventUncheckedUpdateManyWithoutOrderNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateManyInput = {
@@ -359,6 +414,9 @@ export type OrderCreateManyInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
   status?: $Enums.OrderStatus
+  paymentStatus?: $Enums.PaymentStatus
+  statusUpdatedAt?: Date | string
+  paymentStatusUpdatedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -369,6 +427,9 @@ export type OrderUpdateManyMutationInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  statusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -380,6 +441,9 @@ export type OrderUncheckedUpdateManyInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  statusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -406,6 +470,9 @@ export type OrderCountOrderByAggregateInput = {
   amount?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
+  statusUpdatedAt?: Prisma.SortOrder
+  paymentStatusUpdatedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -421,6 +488,9 @@ export type OrderMaxOrderByAggregateInput = {
   amount?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
+  statusUpdatedAt?: Prisma.SortOrder
+  paymentStatusUpdatedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -432,6 +502,9 @@ export type OrderMinOrderByAggregateInput = {
   amount?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
+  statusUpdatedAt?: Prisma.SortOrder
+  paymentStatusUpdatedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -499,6 +572,10 @@ export type EnumOrderStatusFieldUpdateOperationsInput = {
   set?: $Enums.OrderStatus
 }
 
+export type EnumPaymentStatusFieldUpdateOperationsInput = {
+  set?: $Enums.PaymentStatus
+}
+
 export type OrderCreateNestedOneWithoutEventsInput = {
   create?: Prisma.XOR<Prisma.OrderCreateWithoutEventsInput, Prisma.OrderUncheckedCreateWithoutEventsInput>
   connectOrCreate?: Prisma.OrderCreateOrConnectWithoutEventsInput
@@ -515,15 +592,35 @@ export type OrderUpdateOneWithoutEventsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutEventsInput, Prisma.OrderUpdateWithoutEventsInput>, Prisma.OrderUncheckedUpdateWithoutEventsInput>
 }
 
+export type OrderCreateNestedOneWithoutIncidentsInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutIncidentsInput, Prisma.OrderUncheckedCreateWithoutIncidentsInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutIncidentsInput
+  connect?: Prisma.OrderWhereUniqueInput
+}
+
+export type OrderUpdateOneWithoutIncidentsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutIncidentsInput, Prisma.OrderUncheckedCreateWithoutIncidentsInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutIncidentsInput
+  upsert?: Prisma.OrderUpsertWithoutIncidentsInput
+  disconnect?: Prisma.OrderWhereInput | boolean
+  delete?: Prisma.OrderWhereInput | boolean
+  connect?: Prisma.OrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutIncidentsInput, Prisma.OrderUpdateWithoutIncidentsInput>, Prisma.OrderUncheckedUpdateWithoutIncidentsInput>
+}
+
 export type OrderCreateWithoutStoreInput = {
   id?: string
   externalOrderId: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
   status?: $Enums.OrderStatus
+  paymentStatus?: $Enums.PaymentStatus
+  statusUpdatedAt?: Date | string
+  paymentStatusUpdatedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
   events?: Prisma.CommerceEventCreateNestedManyWithoutOrderInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutStoreInput = {
@@ -532,9 +629,13 @@ export type OrderUncheckedCreateWithoutStoreInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
   status?: $Enums.OrderStatus
+  paymentStatus?: $Enums.PaymentStatus
+  statusUpdatedAt?: Date | string
+  paymentStatusUpdatedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
   events?: Prisma.CommerceEventUncheckedCreateNestedManyWithoutOrderInput
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutStoreInput = {
@@ -573,6 +674,9 @@ export type OrderScalarWhereInput = {
   amount?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFilter<"Order"> | string
   status?: Prisma.EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFilter<"Order"> | $Enums.PaymentStatus
+  statusUpdatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
+  paymentStatusUpdatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
 }
@@ -583,9 +687,13 @@ export type OrderCreateWithoutEventsInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
   status?: $Enums.OrderStatus
+  paymentStatus?: $Enums.PaymentStatus
+  statusUpdatedAt?: Date | string
+  paymentStatusUpdatedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
   store: Prisma.StoreCreateNestedOneWithoutOrdersInput
+  incidents?: Prisma.IncidentCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutEventsInput = {
@@ -595,8 +703,12 @@ export type OrderUncheckedCreateWithoutEventsInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
   status?: $Enums.OrderStatus
+  paymentStatus?: $Enums.PaymentStatus
+  statusUpdatedAt?: Date | string
+  paymentStatusUpdatedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  incidents?: Prisma.IncidentUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutEventsInput = {
@@ -621,9 +733,13 @@ export type OrderUpdateWithoutEventsInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  statusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   store?: Prisma.StoreUpdateOneRequiredWithoutOrdersNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutEventsInput = {
@@ -633,8 +749,88 @@ export type OrderUncheckedUpdateWithoutEventsInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  statusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutOrderNestedInput
+}
+
+export type OrderCreateWithoutIncidentsInput = {
+  id?: string
+  externalOrderId: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency: string
+  status?: $Enums.OrderStatus
+  paymentStatus?: $Enums.PaymentStatus
+  statusUpdatedAt?: Date | string
+  paymentStatusUpdatedAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  store: Prisma.StoreCreateNestedOneWithoutOrdersInput
+  events?: Prisma.CommerceEventCreateNestedManyWithoutOrderInput
+}
+
+export type OrderUncheckedCreateWithoutIncidentsInput = {
+  id?: string
+  storeId: string
+  externalOrderId: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency: string
+  status?: $Enums.OrderStatus
+  paymentStatus?: $Enums.PaymentStatus
+  statusUpdatedAt?: Date | string
+  paymentStatusUpdatedAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  events?: Prisma.CommerceEventUncheckedCreateNestedManyWithoutOrderInput
+}
+
+export type OrderCreateOrConnectWithoutIncidentsInput = {
+  where: Prisma.OrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderCreateWithoutIncidentsInput, Prisma.OrderUncheckedCreateWithoutIncidentsInput>
+}
+
+export type OrderUpsertWithoutIncidentsInput = {
+  update: Prisma.XOR<Prisma.OrderUpdateWithoutIncidentsInput, Prisma.OrderUncheckedUpdateWithoutIncidentsInput>
+  create: Prisma.XOR<Prisma.OrderCreateWithoutIncidentsInput, Prisma.OrderUncheckedCreateWithoutIncidentsInput>
+  where?: Prisma.OrderWhereInput
+}
+
+export type OrderUpdateToOneWithWhereWithoutIncidentsInput = {
+  where?: Prisma.OrderWhereInput
+  data: Prisma.XOR<Prisma.OrderUpdateWithoutIncidentsInput, Prisma.OrderUncheckedUpdateWithoutIncidentsInput>
+}
+
+export type OrderUpdateWithoutIncidentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  externalOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  statusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  store?: Prisma.StoreUpdateOneRequiredWithoutOrdersNestedInput
+  events?: Prisma.CommerceEventUpdateManyWithoutOrderNestedInput
+}
+
+export type OrderUncheckedUpdateWithoutIncidentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  storeId?: Prisma.StringFieldUpdateOperationsInput | string
+  externalOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  statusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  events?: Prisma.CommerceEventUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateManyStoreInput = {
@@ -643,6 +839,9 @@ export type OrderCreateManyStoreInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
   status?: $Enums.OrderStatus
+  paymentStatus?: $Enums.PaymentStatus
+  statusUpdatedAt?: Date | string
+  paymentStatusUpdatedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -653,9 +852,13 @@ export type OrderUpdateWithoutStoreInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  statusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   events?: Prisma.CommerceEventUpdateManyWithoutOrderNestedInput
+  incidents?: Prisma.IncidentUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutStoreInput = {
@@ -664,9 +867,13 @@ export type OrderUncheckedUpdateWithoutStoreInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  statusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   events?: Prisma.CommerceEventUncheckedUpdateManyWithoutOrderNestedInput
+  incidents?: Prisma.IncidentUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateManyWithoutStoreInput = {
@@ -675,6 +882,9 @@ export type OrderUncheckedUpdateManyWithoutStoreInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  statusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -686,10 +896,12 @@ export type OrderUncheckedUpdateManyWithoutStoreInput = {
 
 export type OrderCountOutputType = {
   events: number
+  incidents: number
 }
 
 export type OrderCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   events?: boolean | OrderCountOutputTypeCountEventsArgs
+  incidents?: boolean | OrderCountOutputTypeCountIncidentsArgs
 }
 
 /**
@@ -709,6 +921,13 @@ export type OrderCountOutputTypeCountEventsArgs<ExtArgs extends runtime.Types.Ex
   where?: Prisma.CommerceEventWhereInput
 }
 
+/**
+ * OrderCountOutputType without action
+ */
+export type OrderCountOutputTypeCountIncidentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.IncidentWhereInput
+}
+
 
 export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -717,10 +936,14 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   amount?: boolean
   currency?: boolean
   status?: boolean
+  paymentStatus?: boolean
+  statusUpdatedAt?: boolean
+  paymentStatusUpdatedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
   events?: boolean | Prisma.Order$eventsArgs<ExtArgs>
+  incidents?: boolean | Prisma.Order$incidentsArgs<ExtArgs>
   _count?: boolean | Prisma.OrderCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
 
@@ -731,6 +954,9 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   amount?: boolean
   currency?: boolean
   status?: boolean
+  paymentStatus?: boolean
+  statusUpdatedAt?: boolean
+  paymentStatusUpdatedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
@@ -743,6 +969,9 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   amount?: boolean
   currency?: boolean
   status?: boolean
+  paymentStatus?: boolean
+  statusUpdatedAt?: boolean
+  paymentStatusUpdatedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
@@ -755,14 +984,18 @@ export type OrderSelectScalar = {
   amount?: boolean
   currency?: boolean
   status?: boolean
+  paymentStatus?: boolean
+  statusUpdatedAt?: boolean
+  paymentStatusUpdatedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "storeId" | "externalOrderId" | "amount" | "currency" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "storeId" | "externalOrderId" | "amount" | "currency" | "status" | "paymentStatus" | "statusUpdatedAt" | "paymentStatusUpdatedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
   events?: boolean | Prisma.Order$eventsArgs<ExtArgs>
+  incidents?: boolean | Prisma.Order$incidentsArgs<ExtArgs>
   _count?: boolean | Prisma.OrderCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -777,6 +1010,7 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   objects: {
     store: Prisma.$StorePayload<ExtArgs>
     events: Prisma.$CommerceEventPayload<ExtArgs>[]
+    incidents: Prisma.$IncidentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -785,6 +1019,9 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     amount: runtime.Decimal
     currency: string
     status: $Enums.OrderStatus
+    paymentStatus: $Enums.PaymentStatus
+    statusUpdatedAt: Date
+    paymentStatusUpdatedAt: Date
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["order"]>
@@ -1183,6 +1420,7 @@ export interface Prisma__OrderClient<T, Null = never, ExtArgs extends runtime.Ty
   readonly [Symbol.toStringTag]: "PrismaPromise"
   store<T extends Prisma.StoreDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StoreDefaultArgs<ExtArgs>>): Prisma.Prisma__StoreClient<runtime.Types.Result.GetResult<Prisma.$StorePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   events<T extends Prisma.Order$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommerceEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  incidents<T extends Prisma.Order$incidentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$incidentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IncidentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1218,6 +1456,9 @@ export interface OrderFieldRefs {
   readonly amount: Prisma.FieldRef<"Order", 'Decimal'>
   readonly currency: Prisma.FieldRef<"Order", 'String'>
   readonly status: Prisma.FieldRef<"Order", 'OrderStatus'>
+  readonly paymentStatus: Prisma.FieldRef<"Order", 'PaymentStatus'>
+  readonly statusUpdatedAt: Prisma.FieldRef<"Order", 'DateTime'>
+  readonly paymentStatusUpdatedAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Order", 'DateTime'>
 }
@@ -1642,6 +1883,30 @@ export type Order$eventsArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.CommerceEventScalarFieldEnum | Prisma.CommerceEventScalarFieldEnum[]
+}
+
+/**
+ * Order.incidents
+ */
+export type Order$incidentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Incident
+   */
+  select?: Prisma.IncidentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Incident
+   */
+  omit?: Prisma.IncidentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.IncidentInclude<ExtArgs> | null
+  where?: Prisma.IncidentWhereInput
+  orderBy?: Prisma.IncidentOrderByWithRelationInput | Prisma.IncidentOrderByWithRelationInput[]
+  cursor?: Prisma.IncidentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.IncidentScalarFieldEnum | Prisma.IncidentScalarFieldEnum[]
 }
 
 /**

@@ -6,6 +6,8 @@ import { DatabaseModule } from './database/database.module';
 import { ConfigModule } from '@nestjs/config';
 import { EventsModule } from './events/events.module';
 import { BullModule } from '@nestjs/bullmq';
+import { OutboxModule } from './outbox/outbox.module';
+import { ScheduleModule } from '@nestjs/schedule';
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -17,9 +19,11 @@ import { BullModule } from '@nestjs/bullmq';
         port: 6379,
       },
     }),
+    ScheduleModule.forRoot(),
     IncidentsModule,
     DatabaseModule,
     EventsModule,
+    OutboxModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -11,4 +11,6 @@
 export type * from './models/Store.js'
 export type * from './models/Order.js'
 export type * from './models/CommerceEvent.js'
+export type * from './models/OutboxMessage.js'
+export type * from './models/Incident.js'
 export type * from './commonInputTypes.js'

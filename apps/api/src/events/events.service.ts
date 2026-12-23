@@ -1,11 +1,8 @@
-
 import {
   Injectable,
   BadRequestException,
   NotFoundException,
 } from '@nestjs/common';
-import { InjectQueue } from '@nestjs/bullmq';
-import { Queue } from 'bullmq';
 
 import { DatabaseService } from '../database/database.service';
 import { CreateEventDto } from './dto/create-event.dto';
@@ -13,22 +10,12 @@ import { Prisma } from '../generated/prisma/client';
 
 @Injectable()
 export class EventsService {
-  constructor(
-    private readonly database: DatabaseService,
-
-    @InjectQueue('event-processing')
-    private readonly eventQueue: Queue,
-  ) {}
+  constructor(private readonly database: DatabaseService) {}
 
   async receiveEvent(createEventDto: CreateEventDto) {
     const result = await this.database.$transaction(async (tx) => {
-      const {
-        storeId,
-        externalEventId,
-        externalOrderId,
-        eventType,
-        payload,
-      } = createEventDto;
+      const { storeId, externalEventId, externalOrderId, eventType, payload } =
+        createEventDto;
 
       // 1. Verify that the Store exists.
       const store = await tx.store.findUnique({
@@ -83,10 +70,7 @@ export class EventsService {
           throw new BadRequestException('Invalid amount');
         }
 
-        if (
-          typeof currency !== 'string' ||
-          !/^[A-Z]{3}$/.test(currency)
-        ) {
+        if (typeof currency !== 'string' || !/^[A-Z]{3}$/.test(currency)) {
           throw new BadRequestException('Invalid currency');
         }
 
@@ -113,6 +97,12 @@ export class EventsService {
         },
       });
 
+      await tx.outboxMessage.create({
+        data: {
+          eventId: event.id,
+        },
+      });
+
       return {
         duplicate: false,
         event,
@@ -120,26 +110,10 @@ export class EventsService {
     });
 
     // 6. Add a background job only for a newly saved event.
-    if (!result.duplicate) {
-      await this.eventQueue.add(
-        'process-event',
-        {
-          eventId: result.event.id,
-        },
-        {
-          attempts: 3,
-          backoff: {
-            type: 'exponential',
-            delay: 1000,
-          },
-        },
-      );
-    }
-
     return {
       message: result.duplicate
         ? 'Duplicate event ignored'
-        : 'Event received and queued for processing',
+        : 'Event received and saved for processing',
       duplicate: result.duplicate,
       event: result.event,
     };

@@ -14,9 +14,6 @@ export class EventProcessor extends WorkerHost {
   async process(job: Job<{ eventId: string }>): Promise<void> {
     const { eventId } = job.data;
 
-    console.log(`Processing event: ${eventId}`);
-
-    // 1. Find the event in PostgreSQL.
     const event = await this.database.commerceEvent.findUnique({
       where: { id: eventId },
       include: { order: true },
@@ -26,34 +23,103 @@ export class EventProcessor extends WorkerHost {
       throw new Error(`Event or associated order not found: ${eventId}`);
     }
 
-    // 2. Mark the event as processing.
+    if (event.status === 'PROCESSED') {
+      return;
+    }
+
     await this.database.commerceEvent.update({
       where: { id: eventId },
       data: { status: 'PROCESSING' },
     });
 
     try {
-      // 3. Determine whether the event changes the Order status.
-      const nextStatus = getNextOrderStatus(
-        event.eventType,
-        event.order.status,
-      );
+      await this.database.$transaction(async (tx) => {
+        const order = event.order!;
+        const now = new Date();
 
-      // 4. Apply the transition when valid.
-      if (nextStatus) {
-        await this.database.order.update({
-          where: { id: event.order.id },
-          data: { status: nextStatus },
+        // Handle order status transitions.
+        const nextStatus = getNextOrderStatus(
+          event.eventType,
+          order.status,
+        );
+
+        if (nextStatus) {
+          await tx.order.update({
+            where: { id: order.id },
+            data: {
+              status: nextStatus,
+              statusUpdatedAt: now,
+            },
+          });
+        }
+
+        // Handle payment status changes.
+        if (
+          event.eventType === 'PAYMENT_FAILED' ||
+          event.eventType === 'PAYMENT_SUCCESSFUL' ||
+          event.eventType === 'PAYMENT_PENDING'
+        ) {
+          const paymentStatus =
+            event.eventType === 'PAYMENT_FAILED'
+              ? 'FAILED'
+              : event.eventType === 'PAYMENT_SUCCESSFUL'
+                ? 'SUCCEEDED'
+                : 'PENDING';
+
+          await tx.order.update({
+            where: { id: order.id },
+            data: {
+              paymentStatus,
+              paymentStatusUpdatedAt: now,
+            },
+          });
+        }
+
+        // Define immediate incident types.
+        const incidentType =
+          event.eventType === 'PAYMENT_FAILED'
+            ? 'PAYMENT_FAILURE'
+            : event.eventType === 'ORDER_PROCESSING_FAILED'
+              ? 'ORDER_PROCESSING_FAILURE'
+              : null;
+
+        // Avoid creating duplicate incidents for the same order and type.
+        if (incidentType) {
+          const existingIncident = await tx.incident.findFirst({
+            where: {
+              orderId: order.id,
+              type: incidentType,
+            },
+          });
+
+          if (!existingIncident) {
+            const isPaymentFailure =
+              incidentType === 'PAYMENT_FAILURE';
+
+            await tx.incident.create({
+              data: {
+                storeId: event.storeId,
+                orderId: order.id,
+                type: incidentType,
+                severity: 'HIGH',
+                title: isPaymentFailure
+                  ? 'Payment failed'
+                  : 'Order processing failed',
+                description: isPaymentFailure
+                  ? `Payment failed for order ${order.externalOrderId}.`
+                  : `Order processing failed for order ${order.externalOrderId}.`,
+              },
+            });
+          }
+        }
+
+        await tx.commerceEvent.update({
+          where: { id: eventId },
+          data: {
+            status: 'PROCESSED',
+            processedAt: now,
+          },
         });
-      }
-
-      // 5. Mark processing as complete.
-      await this.database.commerceEvent.update({
-        where: { id: eventId },
-        data: {
-          status: 'PROCESSED',
-          processedAt: new Date(),
-        },
       });
 
       console.log(`Successfully processed event: ${eventId}`);
