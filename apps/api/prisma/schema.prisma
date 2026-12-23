@@ -77,3 +77,19 @@ model CommerceEvent {
   @@index([eventType])
   @@index([orderId, receivedAt])
 }
+
+enum OutboxStatus {
+  PENDING
+  PROCESSING
+  PUBLISHED
+}
+
+model OutboxMessage {
+  id          String       @id @default(uuid())
+  eventId     String       @unique
+  status      OutboxStatus @default(PENDING)
+  createdAt   DateTime     @default(now())
+  publishedAt DateTime?
+
+  @@index([status, createdAt])
+}

@@ -1,21 +1,34 @@
+
 import {
   Injectable,
   BadRequestException,
   NotFoundException,
 } from '@nestjs/common';
-import { getNextOrderStatus } from './validators/order-transition.validator';
+import { InjectQueue } from '@nestjs/bullmq';
+import { Queue } from 'bullmq';
+
 import { DatabaseService } from '../database/database.service';
 import { CreateEventDto } from './dto/create-event.dto';
 import { Prisma } from '../generated/prisma/client';
 
 @Injectable()
 export class EventsService {
-  constructor(private readonly database: DatabaseService) {}
+  constructor(
+    private readonly database: DatabaseService,
+
+    @InjectQueue('event-processing')
+    private readonly eventQueue: Queue,
+  ) {}
 
   async receiveEvent(createEventDto: CreateEventDto) {
-    return this.database.$transaction(async (tx) => {
-      const { storeId, externalEventId, externalOrderId, eventType, payload } =
-        createEventDto;
+    const result = await this.database.$transaction(async (tx) => {
+      const {
+        storeId,
+        externalEventId,
+        externalOrderId,
+        eventType,
+        payload,
+      } = createEventDto;
 
       // 1. Verify that the Store exists.
       const store = await tx.store.findUnique({
@@ -26,7 +39,7 @@ export class EventsService {
         throw new NotFoundException('Store not found');
       }
 
-      // 2. Check whether this event has already been received.
+      // 2. Check for duplicate events.
       const existingEvent = await tx.commerceEvent.findUnique({
         where: {
           storeId_externalEventId: {
@@ -38,7 +51,6 @@ export class EventsService {
 
       if (existingEvent) {
         return {
-          message: 'Duplicate event ignored',
           duplicate: true,
           event: existingEvent,
         };
@@ -71,7 +83,10 @@ export class EventsService {
           throw new BadRequestException('Invalid amount');
         }
 
-        if (typeof currency !== 'string' || !/^[A-Z]{3}$/.test(currency)) {
+        if (
+          typeof currency !== 'string' ||
+          !/^[A-Z]{3}$/.test(currency)
+        ) {
           throw new BadRequestException('Invalid currency');
         }
 
@@ -86,7 +101,7 @@ export class EventsService {
         });
       }
 
-      // 5. Save the new event.
+      // 5. Save the event.
       const event = await tx.commerceEvent.create({
         data: {
           storeId,
@@ -98,23 +113,35 @@ export class EventsService {
         },
       });
 
-      // 6. Update the Order's business status if this event is supported.
-      // 6. Validate and apply the Order status transition.
-      const nextStatus = getNextOrderStatus(eventType, order.status);
-
-      if (nextStatus) {
-        order = await tx.order.update({
-          where: { id: order.id },
-          data: { status: nextStatus },
-        });
-      }
-
       return {
-        message: 'Event saved successfully',
         duplicate: false,
-        order,
         event,
       };
     });
+
+    // 6. Add a background job only for a newly saved event.
+    if (!result.duplicate) {
+      await this.eventQueue.add(
+        'process-event',
+        {
+          eventId: result.event.id,
+        },
+        {
+          attempts: 3,
+          backoff: {
+            type: 'exponential',
+            delay: 1000,
+          },
+        },
+      );
+    }
+
+    return {
+      message: result.duplicate
+        ? 'Duplicate event ignored'
+        : 'Event received and queued for processing',
+      duplicate: result.duplicate,
+      event: result.event,
+    };
   }
 }
