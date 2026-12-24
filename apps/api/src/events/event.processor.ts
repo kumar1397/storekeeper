@@ -1,4 +1,3 @@
-
 import { Processor, WorkerHost } from '@nestjs/bullmq';
 import { Job } from 'bullmq';
 
@@ -38,10 +37,7 @@ export class EventProcessor extends WorkerHost {
         const now = new Date();
 
         // Handle order status transitions.
-        const nextStatus = getNextOrderStatus(
-          event.eventType,
-          order.status,
-        );
+        const nextStatus = getNextOrderStatus(event.eventType, order.status);
 
         if (nextStatus) {
           await tx.order.update({
@@ -93,8 +89,7 @@ export class EventProcessor extends WorkerHost {
           });
 
           if (!existingIncident) {
-            const isPaymentFailure =
-              incidentType === 'PAYMENT_FAILURE';
+            const isPaymentFailure = incidentType === 'PAYMENT_FAILURE';
 
             await tx.incident.create({
               data: {
@@ -124,9 +119,14 @@ export class EventProcessor extends WorkerHost {
 
       console.log(`Successfully processed event: ${eventId}`);
     } catch (error) {
+      const maxAttempts = job.opts.attempts ?? 1;
+      const isFinalAttempt = job.attemptsMade + 1 >= maxAttempts;
+
       await this.database.commerceEvent.update({
         where: { id: eventId },
-        data: { status: 'FAILED' },
+        data: {
+          status: isFinalAttempt ? 'FAILED' : 'PROCESSING',
+        },
       });
 
       throw error;

@@ -11,5 +11,7 @@ import { EventProcessor } from './event.processor';
   ],
   controllers: [EventsController],
   providers: [EventsService, EventProcessor],
+  exports: [BullModule],
 })
 export class EventsModule {}
+
