@@ -33,4 +33,14 @@ export class IncidentsController {
   retry(@Param('id') id: string) {
     return this.incidentsService.retry(id);
   }
+
+  @Get(':id/analyze')
+  async analyze(@Param('id') id: string) {
+    return this.incidentsService.analyze(id);
+  }
+
+  @Post(':id/ai-recover')
+  async analyzeAndRecover(@Param('id') id: string) {
+    return this.incidentsService.analyzeAndRecover(id);
+  }
 }

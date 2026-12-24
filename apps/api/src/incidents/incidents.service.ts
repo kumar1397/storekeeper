@@ -5,10 +5,14 @@ import {
 } from '@nestjs/common';
 
 import { DatabaseService } from '../database/database.service';
+import { GeminiService } from '../ai/gemini.service';
 
 @Injectable()
 export class IncidentsService {
-  constructor(private readonly database: DatabaseService) {}
+  constructor(
+    private readonly database: DatabaseService,
+    private readonly geminiService: GeminiService,
+  ) {}
 
   async findAll(filters: {
     status?: string;
@@ -141,5 +145,65 @@ export class IncidentsService {
         incident: updatedIncident,
       };
     });
+  }
+
+  async analyze(id: string) {
+    const incident = await this.findOne(id);
+
+    return this.geminiService.analyzeIncident({
+      type: incident.type,
+      severity: incident.severity,
+      title: incident.title,
+      description: incident.description,
+      order: incident.order
+        ? {
+            status: incident.order.status,
+            paymentStatus: incident.order.paymentStatus,
+            externalOrderId: incident.order.externalOrderId,
+          }
+        : null,
+    });
+  }
+
+  async analyzeAndRecover(id: string) {
+    const analysis = await this.analyze(id);
+
+    if (analysis.recommendedAction !== 'RETRY_ORDER_PROCESSING') {
+      return {
+        analysis,
+        recovery: {
+          executed: false,
+          message:
+            'AI recommended manual investigation. No recovery was executed.',
+        },
+      };
+    }
+
+    const incident = await this.findOne(id);
+
+    if (
+      !incident.order ||
+      incident.order.status !== 'CONFIRMED' ||
+      incident.order.paymentStatus !== 'SUCCEEDED'
+    ) {
+      return {
+        analysis,
+        recovery: {
+          executed: false,
+          message:
+            'Recovery rejected: order is not eligible for processing retry.',
+        },
+      };
+    }
+
+    const result = await this.retry(id);
+
+    return {
+      analysis,
+      recovery: {
+        executed: true,
+        result,
+      },
+    };
   }
 }

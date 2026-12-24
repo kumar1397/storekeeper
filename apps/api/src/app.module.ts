@@ -8,6 +8,7 @@ import { EventsModule } from './events/events.module';
 import { BullModule } from '@nestjs/bullmq';
 import { OutboxModule } from './outbox/outbox.module';
 import { ScheduleModule } from '@nestjs/schedule';
+import { AiModule } from './ai/ai.module';
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -22,6 +23,7 @@ import { ScheduleModule } from '@nestjs/schedule';
     ScheduleModule.forRoot(),
     IncidentsModule,
     DatabaseModule,
+    AiModule,
     EventsModule,
     OutboxModule,
   ],
