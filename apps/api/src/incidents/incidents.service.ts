@@ -98,7 +98,7 @@ export class IncidentsService {
       throw new NotFoundException('Incident not found');
     }
 
-    if (incident.status === 'RESOLVED') {
+    if (incident.status !== 'OPEN') {
       throw new BadRequestException('Incident is already resolved');
     }
 
@@ -120,23 +120,54 @@ export class IncidentsService {
       );
     }
 
+    if (incident.order.paymentStatus !== 'SUCCEEDED') {
+      throw new BadRequestException(
+        'Cannot recover order because payment has not succeeded',
+      );
+    }
+
     return this.database.$transaction(async (tx) => {
       const now = new Date();
 
-      const updatedOrder = await tx.order.update({
-        where: { id: incident.order!.id },
+      const orderUpdate = await tx.order.updateMany({
+        where: {
+          id: incident.order!.id,
+          status: 'CONFIRMED',
+          paymentStatus: 'SUCCEEDED',
+        },
         data: {
           status: 'PROCESSING',
           statusUpdatedAt: now,
         },
       });
 
-      const updatedIncident = await tx.incident.update({
-        where: { id: incident.id },
+      if (orderUpdate.count !== 1) {
+        throw new BadRequestException(
+          'Order is no longer eligible for recovery',
+        );
+      }
+
+      const incidentUpdate = await tx.incident.updateMany({
+        where: {
+          id: incident.id,
+          status: 'OPEN',
+        },
         data: {
           status: 'RESOLVED',
           resolvedAt: now,
         },
+      });
+
+      if (incidentUpdate.count !== 1) {
+        throw new BadRequestException('Incident is no longer open');
+      }
+
+      const updatedOrder = await tx.order.findUnique({
+        where: { id: incident.order!.id },
+      });
+
+      const updatedIncident = await tx.incident.findUnique({
+        where: { id: incident.id },
       });
 
       return {
